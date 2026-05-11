@@ -133,8 +133,6 @@ def list_all_attachments() -> list[dict]:
 
 def download_one(att_id: str, out_path: str) -> bool:
     resp = api_get(f"/api/attachments/{att_id}")
-    # att = resp.get("attachment", resp)
-    # data_b64 = att.get("data")
     data_b64 = resp.get("data", resp)
     if not data_b64:
         print(f"  skip {att_id}: no data field returned", file=sys.stderr)
